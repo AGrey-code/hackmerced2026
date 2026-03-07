@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'/>
+  <meta name='viewport' content='width=device-width, initial-scale=1'/>
+  <title>OWASP Analyzer Report</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: rgba(255,255,255,0.06);
+      --panel2: rgba(255,255,255,0.09);
+      --text: #eaf0ff;
+      --muted: rgba(234,240,255,0.72);
+      --border: rgba(234,240,255,0.16);
+      --accent: #9fe870;
+      --warn: #ffcc66;
+      --err: #ff6b6b;
+      --info: #69b7ff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 800px at 20% 0%, rgba(159,232,112,0.12), transparent 55%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(105,183,255,0.10), transparent 60%),
+                  radial-gradient(900px 700px at 50% 100%, rgba(255,204,102,0.08), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: 28px 20px 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), transparent);
+    }
+    h1 {
+      margin: 0;
+      letter-spacing: 0.2px;
+      font-weight: 700;
+      font-size: 22px;
+    }
+    .sub {
+      margin-top: 8px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+    main { padding: 16px 20px 40px 20px; }
+    h2 { margin: 18px 0 10px 0; font-size: 16px; color: #ffffff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 12px 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.22);
+    }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .title { font-weight: 650; font-size: 14px; }
+    .meta { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      color: var(--text);
+    }
+    .sev-high, .sev-critical { border-color: rgba(255,107,107,0.4); background: rgba(255,107,107,0.10); }
+    .sev-medium { border-color: rgba(255,204,102,0.4); background: rgba(255,204,102,0.10); }
+    .sev-low { border-color: rgba(159,232,112,0.35); background: rgba(159,232,112,0.08); }
+    .sev-info { border-color: rgba(105,183,255,0.35); background: rgba(105,183,255,0.08); }
+    .loc {
+      margin-top: 8px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+    .desc { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .snippet {
+      margin-top: 10px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .fix { margin-top: 10px; font-size: 13px; line-height: 1.35; }
+    .refs { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    a { color: #b4d8ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Proof-Driven OWASP Analyzer Report</h1>
+    <div class='sub'>project=target
+path=/home/adduser/hackmerced/examples
+url=-
+started=2026-03-07T05:36:19+00:00
+finished=2026-03-07T05:36:19+00:00
+findings=16</div>
+  </header>
+  <main>
+    <h2>A03 - Injection</h2>
+<div class='grid'>
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Potential SQL built from string</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-high'>high</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/vulnerable_app.py#14</div>
+                  <div class='desc'>SQL built via string formatting/concatenation can enable SQL injection.</div>
+                  <pre class='snippet'>   12:     conn = sqlite3.connect(&#x27;db.sqlite3&#x27;)
+   13:     # intentionally vulnerable demo pattern
+&gt;  14:     return conn.execute(f&quot;SELECT * FROM orders WHERE id = {request.args.get(&#x27;id&#x27;)}&quot;).fetchall()
+   15: 
+   16: </pre>
+                  <div class='fix'><b>Fix:</b> Use parameterized queries (placeholders) and avoid f-strings for SQL. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Potential SQL built from string</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-high'>high</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#16</div>
+                  <div class='desc'>SQL built via string formatting/concatenation can enable SQL injection.</div>
+                  <pre class='snippet'>   14:     con = sqlite3.connect(&quot;:memory:&quot;)
+   15:     cur = con.cursor()
+&gt;  16:     cur.execute(f&quot;SELECT * FROM users WHERE name = &#x27;{user_input}&#x27;&quot;)
+   17: 
+   18:     # Integrity failure: unsafe deserialization</pre>
+                  <div class='fix'><b>Fix:</b> Use parameterized queries (placeholders) and avoid f-strings for SQL. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Use of eval/exec</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-high'>high</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#8</div>
+                  <div class='desc'>Dynamic code execution can lead to injection and remote code execution.</div>
+                  <pre class='snippet'>    6: def handle(user_input: str) -&gt; None:
+    7:     # Injection: eval
+&gt;   8:     eval(user_input)
+    9: 
+   10:     # Injection: shell=True</pre>
+                  <div class='fix'><b>Fix:</b> Replace eval/exec with safe parsing/dispatch; avoid executing user-controlled strings. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>subprocess with shell=True</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-high'>high</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/vulnerable_app.py#26</div>
+                  <div class='desc'>shell=True increases command injection risk when inputs are constructed dynamically.</div>
+                  <pre class='snippet'>   24: def cmd():
+   25:     cmd = request.args.get(&#x27;cmd&#x27;)
+&gt;  26:     return subprocess.run(f&quot;echo {cmd}&quot;, shell=True, capture_output=True, text=True).stdout
+   27: 
+   28: </pre>
+                  <div class='fix'><b>Fix:</b> Avoid shell=True; pass argument arrays and validate/escape inputs. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>subprocess with shell=True</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-high'>high</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#10</div>
+                  <div class='desc'>shell=True increases command injection risk when inputs are constructed dynamically.</div>
+                  <pre class='snippet'>    8:     eval(user_input)
+    9: 
+&gt;  10:     # Injection: shell=True
+   11:     subprocess.run(&quot;echo &quot; + user_input, shell=True)
+   12: </pre>
+                  <div class='fix'><b>Fix:</b> Avoid shell=True; pass argument arrays and validate/escape inputs. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>subprocess with shell=True</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-high'>high</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#11</div>
+                  <div class='desc'>shell=True increases command injection risk when inputs are constructed dynamically.</div>
+                  <pre class='snippet'>    9: 
+   10:     # Injection: shell=True
+&gt;  11:     subprocess.run(&quot;echo &quot; + user_input, shell=True)
+   12: 
+   13:     # Injection: SQL built as string</pre>
+                  <div class='fix'><b>Fix:</b> Avoid shell=True; pass argument arrays and validate/escape inputs. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Assignment to innerHTML</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-medium'>medium</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_js/app.js#2</div>
+                  <div class='desc'>Writing to innerHTML with untrusted data can enable DOM XSS.</div>
+                  <pre class='snippet'>    1: function render(userHtml) {
+&gt;   2:   document.getElementById(&#x27;out&#x27;).innerHTML = userHtml;
+    3:   eval(userHtml);
+    4: }</pre>
+                  <div class='fix'><b>Fix:</b> Prefer textContent or safe templating; sanitize untrusted HTML. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Use of eval()</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-medium'>medium</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_js/app.js#3</div>
+                  <div class='desc'>Dynamic evaluation in JavaScript can lead to injection.</div>
+                  <pre class='snippet'>    1: function render(userHtml) {
+    2:   document.getElementById(&#x27;out&#x27;).innerHTML = userHtml;
+&gt;   3:   eval(userHtml);
+    4: }</pre>
+                  <div class='fix'><b>Fix:</b> Avoid eval; use safe parsers and structured data. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+</div>
+<h2>A05 - Security Misconfiguration</h2>
+<div class='grid'>
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Possible missing HSTS header in web config</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-info'>info</span>
+                      <span class='pill conf'>low</span>
+                      <span class='pill scan'>config_files</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_config/nginx.conf#1</div>
+                  <div class='desc'>HSTS helps enforce HTTPS and reduce SSL stripping risk.</div>
+                  <pre class='snippet'></pre>
+                  <div class='fix'><b>Fix:</b> If serving HTTPS, add Strict-Transport-Security with an appropriate max-age and includeSubDomains. Disable debug, set secure headers, harden configs, least privilege, and keep safe defaults across environments.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Dockerfile missing USER directive</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-low'>low</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>config_files</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_config/Dockerfile#1</div>
+                  <div class='desc'>Without an explicit USER, images often run as root by default.</div>
+                  <pre class='snippet'></pre>
+                  <div class='fix'><b>Fix:</b> Add a non-root USER to the image and drop capabilities where possible. Disable debug, set secure headers, harden configs, least privilege, and keep safe defaults across environments.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Debug enabled in env file</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-medium'>medium</span>
+                      <span class='pill conf'>high</span>
+                      <span class='pill scan'>config_files</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_config/.env.example#1</div>
+                  <div class='desc'>Debug flags in environment configuration can accidentally be enabled in production.</div>
+                  <pre class='snippet'>&gt;   1: DEBUG=true
+    2: SECRET_KEY=&quot;demo-only-not-for-prod&quot;</pre>
+                  <div class='fix'><b>Fix:</b> Ensure debug is disabled in production configs and enforced by deployment checks. Disable debug, set secure headers, harden configs, least privilege, and keep safe defaults across environments.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+</div>
+<h2>A06 - Vulnerable and Outdated Components</h2>
+<div class='grid'>
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Unpinned dependency version</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-low'>low</span>
+                      <span class='pill conf'>high</span>
+                      <span class='pill scan'>dependencies</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/requirements.txt#1</div>
+                  <div class='desc'>Unpinned dependencies can pull unexpected versions with breaking changes or vulnerabilities.</div>
+                  <pre class='snippet'>&gt;   1: flask
+    2: requests&gt;=2.0
+    3: git+https://example.com/some/repo.git</pre>
+                  <div class='fix'><b>Fix:</b> Pin dependency versions (e.g., ==) and update intentionally on a schedule. Pin and regularly update dependencies; track SBOMs; remove unused components; use trusted sources.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+</div>
+<h2>A07 - Identification and Authentication Failures</h2>
+<div class='grid'>
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Potential hardcoded secret</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-high'>high</span>
+                      <span class='pill conf'>low</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#24</div>
+                  <div class='desc'>Hardcoded secrets can lead to account takeover and compromised environments.</div>
+                  <pre class='snippet'>   22: if __name__ == &quot;__main__&quot;:
+   23:     DEBUG = True
+&gt;  24:     API_KEY = &quot;super-secret-demo-key-123456&quot;
+   25:     handle(&quot;2+2&quot;)</pre>
+                  <div class='fix'><b>Fix:</b> Move secrets to a secrets manager or environment variables; rotate any exposed values. Use secure session management, MFA where appropriate, strong password policies, and avoid hardcoded credentials.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Secret-like value in env file</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-high'>high</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>config_files</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_config/.env.example#2</div>
+                  <div class='desc'>Secrets stored in plaintext files are at risk of being committed or leaked.</div>
+                  <pre class='snippet'>    1: DEBUG=true
+&gt;   2: SECRET_KEY=&quot;demo-only-not-for-prod&quot;</pre>
+                  <div class='fix'><b>Fix:</b> Store secrets in a secrets manager or secure environment injection; avoid committing env files. Use secure session management, MFA where appropriate, strong password policies, and avoid hardcoded credentials.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+</div>
+<h2>A08 - Software and Data Integrity Failures</h2>
+<div class='grid'>
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Unsafe deserialization via pickle</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-high'>high</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>static_code</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#19</div>
+                  <div class='desc'>Untrusted pickle data can execute arbitrary code during deserialization.</div>
+                  <pre class='snippet'>   17: 
+   18:     # Integrity failure: unsafe deserialization
+&gt;  19:     pickle.loads(user_input.encode(&quot;utf-8&quot;))
+   20: 
+   21: </pre>
+                  <div class='fix'><b>Fix:</b> Do not deserialize untrusted data with pickle; use safe formats (JSON) and validate schema. Verify integrity of updates and dependencies, use signed artifacts, protect CI/CD, and avoid unsafe deserialization.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+
+                <div class='card'>
+                  <div class='card-head'>
+                    <div class='title'>Non-standard dependency source</div>
+                    <div class='meta'>
+                      <span class='pill sev sev-medium'>medium</span>
+                      <span class='pill conf'>medium</span>
+                      <span class='pill scan'>dependencies</span>
+                    </div>
+                  </div>
+                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/requirements.txt#3</div>
+                  <div class='desc'>Dependencies sourced from VCS/URLs/paths can bypass normal integrity and provenance controls.</div>
+                  <pre class='snippet'>    1: flask
+    2: requests&gt;=2.0
+&gt;   3: git+https://example.com/some/repo.git</pre>
+                  <div class='fix'><b>Fix:</b> Prefer pinned versions from trusted registries; verify integrity and review supply-chain controls. Verify integrity of updates and dependencies, use signed artifacts, protect CI/CD, and avoid unsafe deserialization.</div>
+                  <div class='refs'><a href='https://owasp.org/Top10/' target='_blank' rel='noreferrer'>ref</a></div>
+                </div>
+                
+</div>
+  </main>
+</body>
+</html>

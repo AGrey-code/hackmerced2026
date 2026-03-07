@@ -1,0 +1,27 @@
+{
+  "project_name": "demo-project",
+  "max_files": 5000,
+  "max_file_bytes": 1048576,
+  "exclude_dir_names": [
+    ".git",
+    ".venv",
+    "venv",
+    "node_modules",
+    "dist",
+    "build",
+    "__pycache__"
+  ],
+  "exclude_file_globs": [
+    "*.min.js",
+    "*.map",
+    "*.png",
+    "*.jpg",
+    "*.jpeg",
+    "*.gif",
+    "*.pdf"
+  ],
+  "web": {
+    "timeout_seconds": 7,
+    "max_bytes": 200000
+  }
+}

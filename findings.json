@@ -1,0 +1,206 @@
+{
+  "scan_context": {
+    "target_path": ".",
+    "target_url": null,
+    "started_at": "2026-03-07T05:36:59.510393+00:00"
+  },
+  "summary": {
+    "total": 7,
+    "high": 3,
+    "medium": 3,
+    "low": 1
+  },
+  "findings": [
+    {
+      "id": "SQLI-8e5687",
+      "title": "Possible SQL Injection via dynamic query construction",
+      "severity": "high",
+      "category": "sqli",
+      "location": {
+        "file": "examples/vulnerable_app.py",
+        "line": 14
+      },
+      "route": "ANY /orders/<id>",
+      "url": null,
+      "evidence": [
+        "Query appears to concatenate untrusted input directly into SQL",
+        "Code line: return conn.execute(f\"SELECT * FROM orders WHERE id = {request.args.get('id')}\").fetchall()"
+      ],
+      "poc": {
+        "preconditions": [
+          "Endpoint reachable",
+          "Database-backed query path"
+        ],
+        "steps": [
+          "Call endpoint with payload like `' OR 1=1--` in the query parameter",
+          "Compare result set against expected single-record behavior"
+        ],
+        "expected": "Input should be parameterized and rejected/escaped",
+        "actual": "Dynamic SQL string may change query semantics"
+      },
+      "confidence": 0.9,
+      "scanner": "static"
+    },
+    {
+      "id": "CMDI-8e559d",
+      "title": "Possible Command Injection through shell execution",
+      "severity": "high",
+      "category": "cmdi",
+      "location": {
+        "file": "examples/vulnerable_app.py",
+        "line": 26
+      },
+      "route": "ANY /exec",
+      "url": null,
+      "evidence": [
+        "Potential shell execution sink receives user-controlled data",
+        "Code line: return subprocess.run(f\"echo {cmd}\", shell=True, capture_output=True, text=True).stdout"
+      ],
+      "poc": {
+        "preconditions": [
+          "Route accepts attacker-controlled input"
+        ],
+        "steps": [
+          "Send harmless token separator payload (for example, `test;echo secscan`) in input",
+          "Observe command output, logs, or side effects"
+        ],
+        "expected": "Input should be strictly validated and shell not used",
+        "actual": "Shell command may interpret attacker-supplied tokens"
+      },
+      "confidence": 0.97,
+      "scanner": "static"
+    },
+    {
+      "id": "SSRF-82769c",
+      "title": "Possible SSRF from user-controlled URL fetch",
+      "severity": "high",
+      "category": "ssrf",
+      "location": {
+        "file": "examples/vulnerable_app.py",
+        "line": 20
+      },
+      "route": "ANY /ping",
+      "url": null,
+      "evidence": [
+        "Outbound request appears to use user-controlled URL",
+        "Code line: return requests.get(url).text"
+      ],
+      "poc": {
+        "preconditions": [
+          "Endpoint allows URL input"
+        ],
+        "steps": [
+          "Submit URL to internal-looking host (for example, `http://127.0.0.1:80`)",
+          "Check whether application performs the request"
+        ],
+        "expected": "Allowlist/denylist and network egress controls should block internal hosts",
+        "actual": "Application may reach internal or restricted network targets"
+      },
+      "confidence": 0.87,
+      "scanner": "static"
+    },
+    {
+      "id": "XSS-af9879",
+      "title": "Possible reflected or DOM XSS",
+      "severity": "medium",
+      "category": "xss",
+      "location": {
+        "file": "examples/vulnerable_app.py",
+        "line": 31
+      },
+      "route": "ANY /hello",
+      "url": null,
+      "evidence": [
+        "User input appears to flow into HTML response or DOM sink",
+        "Code line: return f\"<h1>{request.args.get('name', '')}</h1>\""
+      ],
+      "poc": {
+        "preconditions": [
+          "Route or page reflects attacker-controlled parameter"
+        ],
+        "steps": [
+          "Pass marker payload like `<secscan-xss>` in query string parameter",
+          "Inspect response/DOM for unsanitized reflection"
+        ],
+        "expected": "Payload should be encoded/escaped before rendering",
+        "actual": "Payload may be reflected without output encoding"
+      },
+      "confidence": 0.84,
+      "scanner": "static"
+    },
+    {
+      "id": "IDOR-1c7aa2",
+      "title": "Possible IDOR due to object lookup without nearby ownership check",
+      "severity": "medium",
+      "category": "idor",
+      "location": {
+        "file": "examples/vulnerable_app.py",
+        "line": 14
+      },
+      "route": "ANY /orders/<id>",
+      "url": null,
+      "evidence": [
+        "Object is loaded by identifier without an obvious authorization check nearby",
+        "Code line: return conn.execute(f\"SELECT * FROM orders WHERE id = {request.args.get('id')}\").fetchall()"
+      ],
+      "poc": {
+        "preconditions": [
+          "At least two user accounts with different object ownership"
+        ],
+        "steps": [
+          "Authenticate as user A and request object ID owned by user B",
+          "Compare authorization behavior and response body"
+        ],
+        "expected": "Server should deny access (403/404)",
+        "actual": "Server may return unauthorized object data"
+      },
+      "confidence": 0.82,
+      "scanner": "static"
+    },
+    {
+      "id": "SSRF-8af984",
+      "title": "Possible SSRF from user-controlled URL fetch",
+      "severity": "medium",
+      "category": "ssrf",
+      "location": {
+        "file": "owasp_analyzer/scanners/web_passive.py",
+        "line": 118
+      },
+      "route": null,
+      "url": null,
+      "evidence": [
+        "Outbound request appears to use user-controlled URL",
+        "Code line: req = urllib.request.Request(url, method=\"GET\", headers={\"User-Agent\": \"owasp-analyzer/0.1\"})"
+      ],
+      "poc": {
+        "preconditions": [
+          "Endpoint allows URL input"
+        ],
+        "steps": [
+          "Submit URL to internal-looking host (for example, `http://127.0.0.1:80`)",
+          "Check whether application performs the request"
+        ],
+        "expected": "Allowlist/denylist and network egress controls should block internal hosts",
+        "actual": "Application may reach internal or restricted network targets"
+      },
+      "confidence": 0.7,
+      "scanner": "static"
+    },
+    {
+      "id": "ROUTES-INVENTORY",
+      "title": "Route inventory generated",
+      "severity": "low",
+      "category": "inventory",
+      "location": null,
+      "route": null,
+      "url": null,
+      "evidence": [
+        "Discovered 4 route definitions",
+        "ANY: 4"
+      ],
+      "poc": null,
+      "confidence": 1.0,
+      "scanner": "inventory"
+    }
+  ]
+}

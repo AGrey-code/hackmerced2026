@@ -1,0 +1,762 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_config/Dockerfile"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A05 Dockerfile missing USER directive: No USER directive found"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "config_files-f57514576ea9",
+            "owasp_id": "A05",
+            "owasp_name": "Security Misconfiguration",
+            "scanner_id": "config_files",
+            "severity": "low"
+          },
+          "ruleId": "config_files:Dockerfile missing USER directive"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_config/nginx.conf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A05 Possible missing HSTS header in web config: No Strict-Transport-Security header found in this config"
+          },
+          "properties": {
+            "confidence": "low",
+            "finding_id": "config_files-efa54262cb71",
+            "owasp_id": "A05",
+            "owasp_name": "Security Misconfiguration",
+            "scanner_id": "config_files",
+            "severity": "info"
+          },
+          "ruleId": "config_files:Possible missing HSTS header in web config"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_config/.env.example"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A05 Debug enabled in env file: DEBUG-like flag set to true"
+          },
+          "properties": {
+            "confidence": "high",
+            "finding_id": "config_files-5c03a2d9ab9e",
+            "owasp_id": "A05",
+            "owasp_name": "Security Misconfiguration",
+            "scanner_id": "config_files",
+            "severity": "medium"
+          },
+          "ruleId": "config_files:Debug enabled in env file"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_config/.env.example"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A07 Secret-like value in env file: Secret-like key present"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "config_files-ef70f14120af",
+            "owasp_id": "A07",
+            "owasp_name": "Identification and Authentication Failures",
+            "scanner_id": "config_files",
+            "severity": "high"
+          },
+          "ruleId": "config_files:Secret-like value in env file"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_python/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A06 Unpinned dependency version: Requirement appears unpinned"
+          },
+          "properties": {
+            "confidence": "high",
+            "finding_id": "dependencies-2453633758a0",
+            "owasp_id": "A06",
+            "owasp_name": "Vulnerable and Outdated Components",
+            "scanner_id": "dependencies",
+            "severity": "low"
+          },
+          "ruleId": "dependencies:Unpinned dependency version"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_python/requirements.txt"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A08 Non-standard dependency source: Requirement uses VCS/URL/path source"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "dependencies-7162078f1543",
+            "owasp_id": "A08",
+            "owasp_name": "Software and Data Integrity Failures",
+            "scanner_id": "dependencies",
+            "severity": "medium"
+          },
+          "ruleId": "dependencies:Non-standard dependency source"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 Potential SQL built from string: Matched rule py_sql_concat on line 14"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-5b8e61a56094",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "high"
+          },
+          "ruleId": "static_code:Potential SQL built from string"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 subprocess with shell=True: Matched rule py_shell_true on line 26"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-0a55100ed059",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "high"
+          },
+          "ruleId": "static_code:subprocess with shell=True"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_js/app.js"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 Assignment to innerHTML: Matched rule js_innerhtml on line 2"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-d96fc2e5e7cb",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "medium"
+          },
+          "ruleId": "static_code:Assignment to innerHTML"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_js/app.js"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 Use of eval(): Matched rule js_eval on line 3"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-3f564058a62f",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "medium"
+          },
+          "ruleId": "static_code:Use of eval()"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 Use of eval/exec: Matched rule py_eval_exec on line 8"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-ac5269f82d0e",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "high"
+          },
+          "ruleId": "static_code:Use of eval/exec"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 subprocess with shell=True: Matched rule py_shell_true on line 10"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-00a4ee4c0d55",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "high"
+          },
+          "ruleId": "static_code:subprocess with shell=True"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 subprocess with shell=True: Matched rule py_shell_true on line 11"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-c81422914901",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "high"
+          },
+          "ruleId": "static_code:subprocess with shell=True"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 Potential SQL built from string: Matched rule py_sql_concat on line 16"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-62cbe891228c",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "high"
+          },
+          "ruleId": "static_code:Potential SQL built from string"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A08 Unsafe deserialization via pickle: Matched rule py_pickle_loads on line 19"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-8b850943bd96",
+            "owasp_id": "A08",
+            "owasp_name": "Software and Data Integrity Failures",
+            "scanner_id": "static_code",
+            "severity": "high"
+          },
+          "ruleId": "static_code:Unsafe deserialization via pickle"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A07 Potential hardcoded secret: Potential hardcoded secret-like assignment"
+          },
+          "properties": {
+            "confidence": "low",
+            "finding_id": "static_code-75fec7ce2b0b",
+            "owasp_id": "A07",
+            "owasp_name": "Identification and Authentication Failures",
+            "scanner_id": "static_code",
+            "severity": "high"
+          },
+          "ruleId": "static_code:Potential hardcoded secret"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "owasp_analyzer",
+          "rules": [
+            {
+              "fullDescription": {
+                "text": "Without an explicit USER, images often run as root by default."
+              },
+              "help": {
+                "text": "Add a non-root USER to the image and drop capabilities where possible. Disable debug, set secure headers, harden configs, least privilege, and keep safe defaults across environments."
+              },
+              "id": "config_files:Dockerfile missing USER directive",
+              "name": "Dockerfile missing USER directive",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A05",
+                "severity": "low",
+                "tags": [
+                  "A05",
+                  "Security Misconfiguration",
+                  "config",
+                  "docker"
+                ]
+              },
+              "shortDescription": {
+                "text": "Dockerfile missing USER directive"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "HSTS helps enforce HTTPS and reduce SSL stripping risk."
+              },
+              "help": {
+                "text": "If serving HTTPS, add Strict-Transport-Security with an appropriate max-age and includeSubDomains. Disable debug, set secure headers, harden configs, least privilege, and keep safe defaults across environments."
+              },
+              "id": "config_files:Possible missing HSTS header in web config",
+              "name": "Possible missing HSTS header in web config",
+              "properties": {
+                "confidence": "low",
+                "owasp": "A05",
+                "severity": "info",
+                "tags": [
+                  "A05",
+                  "Security Misconfiguration",
+                  "config",
+                  "headers"
+                ]
+              },
+              "shortDescription": {
+                "text": "Possible missing HSTS header in web config"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Debug flags in environment configuration can accidentally be enabled in production."
+              },
+              "help": {
+                "text": "Ensure debug is disabled in production configs and enforced by deployment checks. Disable debug, set secure headers, harden configs, least privilege, and keep safe defaults across environments."
+              },
+              "id": "config_files:Debug enabled in env file",
+              "name": "Debug enabled in env file",
+              "properties": {
+                "confidence": "high",
+                "owasp": "A05",
+                "severity": "medium",
+                "tags": [
+                  "A05",
+                  "Security Misconfiguration",
+                  "config",
+                  "debug"
+                ]
+              },
+              "shortDescription": {
+                "text": "Debug enabled in env file"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Secrets stored in plaintext files are at risk of being committed or leaked."
+              },
+              "help": {
+                "text": "Store secrets in a secrets manager or secure environment injection; avoid committing env files. Use secure session management, MFA where appropriate, strong password policies, and avoid hardcoded credentials."
+              },
+              "id": "config_files:Secret-like value in env file",
+              "name": "Secret-like value in env file",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A07",
+                "severity": "high",
+                "tags": [
+                  "A07",
+                  "Identification and Authentication Failures",
+                  "config",
+                  "secrets"
+                ]
+              },
+              "shortDescription": {
+                "text": "Secret-like value in env file"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Unpinned dependencies can pull unexpected versions with breaking changes or vulnerabilities."
+              },
+              "help": {
+                "text": "Pin dependency versions (e.g., ==) and update intentionally on a schedule. Pin and regularly update dependencies; track SBOMs; remove unused components; use trusted sources."
+              },
+              "id": "dependencies:Unpinned dependency version",
+              "name": "Unpinned dependency version",
+              "properties": {
+                "confidence": "high",
+                "owasp": "A06",
+                "severity": "low",
+                "tags": [
+                  "A06",
+                  "Vulnerable and Outdated Components",
+                  "deps",
+                  "pinning"
+                ]
+              },
+              "shortDescription": {
+                "text": "Unpinned dependency version"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Dependencies sourced from VCS/URLs/paths can bypass normal integrity and provenance controls."
+              },
+              "help": {
+                "text": "Prefer pinned versions from trusted registries; verify integrity and review supply-chain controls. Verify integrity of updates and dependencies, use signed artifacts, protect CI/CD, and avoid unsafe deserialization."
+              },
+              "id": "dependencies:Non-standard dependency source",
+              "name": "Non-standard dependency source",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A08",
+                "severity": "medium",
+                "tags": [
+                  "A08",
+                  "Software and Data Integrity Failures",
+                  "deps",
+                  "supply-chain"
+                ]
+              },
+              "shortDescription": {
+                "text": "Non-standard dependency source"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "SQL built via string formatting/concatenation can enable SQL injection."
+              },
+              "help": {
+                "text": "Use parameterized queries (placeholders) and avoid f-strings for SQL. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands."
+              },
+              "id": "static_code:Potential SQL built from string",
+              "name": "Potential SQL built from string",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A03",
+                "severity": "high",
+                "tags": [
+                  "A03",
+                  "Injection",
+                  "heuristic",
+                  "py_sql_concat"
+                ]
+              },
+              "shortDescription": {
+                "text": "Potential SQL built from string"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "shell=True increases command injection risk when inputs are constructed dynamically."
+              },
+              "help": {
+                "text": "Avoid shell=True; pass argument arrays and validate/escape inputs. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands."
+              },
+              "id": "static_code:subprocess with shell=True",
+              "name": "subprocess with shell=True",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A03",
+                "severity": "high",
+                "tags": [
+                  "A03",
+                  "Injection",
+                  "heuristic",
+                  "py_shell_true"
+                ]
+              },
+              "shortDescription": {
+                "text": "subprocess with shell=True"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Writing to innerHTML with untrusted data can enable DOM XSS."
+              },
+              "help": {
+                "text": "Prefer textContent or safe templating; sanitize untrusted HTML. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands."
+              },
+              "id": "static_code:Assignment to innerHTML",
+              "name": "Assignment to innerHTML",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A03",
+                "severity": "medium",
+                "tags": [
+                  "A03",
+                  "Injection",
+                  "heuristic",
+                  "js_innerhtml"
+                ]
+              },
+              "shortDescription": {
+                "text": "Assignment to innerHTML"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Dynamic evaluation in JavaScript can lead to injection."
+              },
+              "help": {
+                "text": "Avoid eval; use safe parsers and structured data. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands."
+              },
+              "id": "static_code:Use of eval()",
+              "name": "Use of eval()",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A03",
+                "severity": "medium",
+                "tags": [
+                  "A03",
+                  "Injection",
+                  "heuristic",
+                  "js_eval"
+                ]
+              },
+              "shortDescription": {
+                "text": "Use of eval()"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Dynamic code execution can lead to injection and remote code execution."
+              },
+              "help": {
+                "text": "Replace eval/exec with safe parsing/dispatch; avoid executing user-controlled strings. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands."
+              },
+              "id": "static_code:Use of eval/exec",
+              "name": "Use of eval/exec",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A03",
+                "severity": "high",
+                "tags": [
+                  "A03",
+                  "Injection",
+                  "heuristic",
+                  "py_eval_exec"
+                ]
+              },
+              "shortDescription": {
+                "text": "Use of eval/exec"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Untrusted pickle data can execute arbitrary code during deserialization."
+              },
+              "help": {
+                "text": "Do not deserialize untrusted data with pickle; use safe formats (JSON) and validate schema. Verify integrity of updates and dependencies, use signed artifacts, protect CI/CD, and avoid unsafe deserialization."
+              },
+              "id": "static_code:Unsafe deserialization via pickle",
+              "name": "Unsafe deserialization via pickle",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A08",
+                "severity": "high",
+                "tags": [
+                  "A08",
+                  "Software and Data Integrity Failures",
+                  "heuristic",
+                  "py_pickle_loads"
+                ]
+              },
+              "shortDescription": {
+                "text": "Unsafe deserialization via pickle"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Hardcoded secrets can lead to account takeover and compromised environments."
+              },
+              "help": {
+                "text": "Move secrets to a secrets manager or environment variables; rotate any exposed values. Use secure session management, MFA where appropriate, strong password policies, and avoid hardcoded credentials."
+              },
+              "id": "static_code:Potential hardcoded secret",
+              "name": "Potential hardcoded secret",
+              "properties": {
+                "confidence": "low",
+                "owasp": "A07",
+                "severity": "high",
+                "tags": [
+                  "A07",
+                  "Identification and Authentication Failures",
+                  "heuristic",
+                  "secrets"
+                ]
+              },
+              "shortDescription": {
+                "text": "Potential hardcoded secret"
+              }
+            }
+          ],
+          "version": "0.1.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

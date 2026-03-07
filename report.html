@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SecScan Report</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --fg: #101828;
+      --card: #ffffff;
+      --border: #d0d5dd;
+      --accent: #0f766e;
+      --high: #b42318;
+      --med: #b54708;
+      --low: #027a48;
+    }
+    body { font-family: "IBM Plex Sans", "Segoe UI", sans-serif; background: radial-gradient(circle at top, #e7f8f6, #f5f6f8 45%); color: var(--fg); margin: 0; padding: 24px; }
+    .wrap { max-width: 1200px; margin: auto; }
+    .hdr { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+    .hdr h1 { margin: 0; font-size: 24px; }
+    .meta { color: #344054; font-size: 14px; margin-top: 8px; }
+    .stats { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    .badge { background: #ecfdf3; border: 1px solid #a6f4c5; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    th, td { border-bottom: 1px solid #eaecf0; text-align: left; padding: 10px 12px; vertical-align: top; font-size: 14px; }
+    th { background: #f2f4f7; font-size: 13px; letter-spacing: .02em; }
+    .sev-high { color: var(--high); font-weight: 700; }
+    .sev-medium { color: var(--med); font-weight: 700; }
+    .sev-low { color: var(--low); font-weight: 700; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .evidence { margin: 0; padding-left: 16px; }
+    @media (max-width: 900px) {
+      body { padding: 10px; }
+      th, td { padding: 8px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hdr">
+    <h1>SecScan Evidence Report</h1>
+    <div class="meta">Path: <span class="mono">.</span> | URL: <span class="mono">n/a</span> | Started: <span class="mono">2026-03-07T05:36:59.510393+00:00</span></div>
+    <div class="stats">
+      <span class="badge">Total: 7</span>
+      <span class="badge">High: 3</span>
+      <span class="badge">Medium: 3</span>
+      <span class="badge">Low: 1</span>
+    </div>
+  </section>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Category</th>
+        <th>Where</th>
+        <th>Evidence</th>
+        <th>POC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class='mono'>SQLI-8e5687</td><td class='sev-high'>HIGH</td><td>sqli</td><td class='mono'>ANY /orders/&lt;id&gt;</td><td><ul class='evidence'><li>Query appears to concatenate untrusted input directly into SQL</li><li>Code line: return conn.execute(f&quot;SELECT * FROM orders WHERE id = {request.args.get('id')}&quot;).fetchall()</li></ul></td><td><strong>Expected:</strong> Input should be parameterized and rejected/escaped<br/><strong>Actual:</strong> Dynamic SQL string may change query semantics<br/><strong>Steps:</strong><br/>Call endpoint with payload like `' OR 1=1--` in the query parameter<br/>Compare result set against expected single-record behavior</td></tr>
+<tr><td class='mono'>CMDI-8e559d</td><td class='sev-high'>HIGH</td><td>cmdi</td><td class='mono'>ANY /exec</td><td><ul class='evidence'><li>Potential shell execution sink receives user-controlled data</li><li>Code line: return subprocess.run(f&quot;echo {cmd}&quot;, shell=True, capture_output=True, text=True).stdout</li></ul></td><td><strong>Expected:</strong> Input should be strictly validated and shell not used<br/><strong>Actual:</strong> Shell command may interpret attacker-supplied tokens<br/><strong>Steps:</strong><br/>Send harmless token separator payload (for example, `test;echo secscan`) in input<br/>Observe command output, logs, or side effects</td></tr>
+<tr><td class='mono'>SSRF-82769c</td><td class='sev-high'>HIGH</td><td>ssrf</td><td class='mono'>ANY /ping</td><td><ul class='evidence'><li>Outbound request appears to use user-controlled URL</li><li>Code line: return requests.get(url).text</li></ul></td><td><strong>Expected:</strong> Allowlist/denylist and network egress controls should block internal hosts<br/><strong>Actual:</strong> Application may reach internal or restricted network targets<br/><strong>Steps:</strong><br/>Submit URL to internal-looking host (for example, `http://127.0.0.1:80`)<br/>Check whether application performs the request</td></tr>
+<tr><td class='mono'>XSS-af9879</td><td class='sev-medium'>MEDIUM</td><td>xss</td><td class='mono'>ANY /hello</td><td><ul class='evidence'><li>User input appears to flow into HTML response or DOM sink</li><li>Code line: return f&quot;&lt;h1&gt;{request.args.get('name', '')}&lt;/h1&gt;&quot;</li></ul></td><td><strong>Expected:</strong> Payload should be encoded/escaped before rendering<br/><strong>Actual:</strong> Payload may be reflected without output encoding<br/><strong>Steps:</strong><br/>Pass marker payload like `&lt;secscan-xss&gt;` in query string parameter<br/>Inspect response/DOM for unsanitized reflection</td></tr>
+<tr><td class='mono'>IDOR-1c7aa2</td><td class='sev-medium'>MEDIUM</td><td>idor</td><td class='mono'>ANY /orders/&lt;id&gt;</td><td><ul class='evidence'><li>Object is loaded by identifier without an obvious authorization check nearby</li><li>Code line: return conn.execute(f&quot;SELECT * FROM orders WHERE id = {request.args.get('id')}&quot;).fetchall()</li></ul></td><td><strong>Expected:</strong> Server should deny access (403/404)<br/><strong>Actual:</strong> Server may return unauthorized object data<br/><strong>Steps:</strong><br/>Authenticate as user A and request object ID owned by user B<br/>Compare authorization behavior and response body</td></tr>
+<tr><td class='mono'>SSRF-8af984</td><td class='sev-medium'>MEDIUM</td><td>ssrf</td><td class='mono'>owasp_analyzer/scanners/web_passive.py:118</td><td><ul class='evidence'><li>Outbound request appears to use user-controlled URL</li><li>Code line: req = urllib.request.Request(url, method=&quot;GET&quot;, headers={&quot;User-Agent&quot;: &quot;owasp-analyzer/0.1&quot;})</li></ul></td><td><strong>Expected:</strong> Allowlist/denylist and network egress controls should block internal hosts<br/><strong>Actual:</strong> Application may reach internal or restricted network targets<br/><strong>Steps:</strong><br/>Submit URL to internal-looking host (for example, `http://127.0.0.1:80`)<br/>Check whether application performs the request</td></tr>
+<tr><td class='mono'>ROUTES-INVENTORY</td><td class='sev-low'>LOW</td><td>inventory</td><td class='mono'></td><td><ul class='evidence'><li>Discovered 4 route definitions</li><li>ANY: 4</li></ul></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

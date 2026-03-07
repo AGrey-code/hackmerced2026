@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "owasp-analyzer"
+version = "0.1.0"
+description = "Proof-Driven OWASP Analyzer (defensive-only MVP)"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+
+[tool.setuptools]
+packages = ["owasp_analyzer"]

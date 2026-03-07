@@ -1,0 +1,3 @@
+flask
+requests>=2.0
+git+https://example.com/some/repo.git
