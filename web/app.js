@@ -8,7 +8,7 @@ createApp({
     const error = ref("");
     const uploadedFiles = ref([]);
     const selectedFolderName = ref("");
-    const showReportFiles = ref(false);
+    const selectedReportFormat = ref("");
 
     const form = ref({
       target_url: "",
@@ -30,6 +30,7 @@ createApp({
     });
 
     const findingCount = computed(() => scanResult.value?.report?.findings?.length || 0);
+    const availableReportFormats = computed(() => Object.keys(scanResult.value?.files_written || {}));
 
     const bytesToBase64 = (bytes) => {
       let binary = "";
@@ -99,6 +100,10 @@ createApp({
         : [...form.value.enabled, scannerId];
     };
 
+    const openReportFile = (format) => {
+      window.open(`/api/report-file?format=${encodeURIComponent(format)}`, "_blank");
+    };
+
     const runScan = async () => {
       loading.value = true;
       error.value = "";
@@ -139,6 +144,7 @@ createApp({
           throw new Error(data.error || "Scan failed");
         }
         scanResult.value = data;
+        selectedReportFormat.value = Object.keys(data.files_written || {})[0] || "";
       } catch (err) {
         error.value = err?.message || String(err);
       } finally {
@@ -157,12 +163,14 @@ createApp({
       form,
       scanResult,
       findingCount,
+      availableReportFormats,
       error,
       selectedFolderName,
-      showReportFiles,
+      selectedReportFormat,
       runScan,
       onFolderSelected,
       toggleScanner,
+      openReportFile,
       allowExternalUrlHelp:
         "Allow fetching non-local URLs (by default only localhost/loopback is allowed)",
     };
@@ -259,11 +267,35 @@ createApp({
         <p class="small">Findings: {{ findingCount }}</p>
         <p class="small" v-if="scanResult.report?.meta">Scanners: {{ scanResult.report.meta.enabled_scanners.join(', ') }}</p>
         <p class="small" v-if="scanResult.cli_args_used?.length">CLI args: {{ scanResult.cli_args_used.join(' ') }}</p>
-        <div v-if="Object.keys(scanResult.files_written || {}).length">
-          <button type="button" @click="showReportFiles = !showReportFiles">
-            {{ showReportFiles ? 'Hide Report File Paths' : 'Show Report File Paths' }}
-          </button>
-          <p class="small" v-if="showReportFiles">Reports: {{ Object.values(scanResult.files_written).join(' | ') }}</p>
+        <div v-if="availableReportFormats.length">
+          <label>Report File</label>
+          <select v-model="selectedReportFormat">
+            <option disabled value="">Choose report format</option>
+            <option v-for="fmt in availableReportFormats" :key="fmt" :value="fmt">{{ fmt.toUpperCase() }}</option>
+          </select>
+          <div class="row" v-if="selectedReportFormat">
+            <button
+              v-if="selectedReportFormat === 'json'"
+              type="button"
+              @click="openReportFile('json')"
+            >
+              Open JSON Filepath
+            </button>
+            <button
+              v-if="selectedReportFormat === 'sarif'"
+              type="button"
+              @click="openReportFile('sarif')"
+            >
+              Open SARIF Filepath
+            </button>
+            <button
+              v-if="selectedReportFormat === 'html'"
+              type="button"
+              @click="openReportFile('html')"
+            >
+              Open HTML Filepath
+            </button>
+          </div>
         </div>
 
         <div class="findings">

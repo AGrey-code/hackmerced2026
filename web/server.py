@@ -12,7 +12,7 @@ from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 WEB_DIR = Path(__file__).resolve().parent
 REPO_ROOT = WEB_DIR.parent
@@ -86,6 +86,15 @@ def _load_latest_result() -> dict[str, Any] | None:
 def _store_latest_result(payload: dict[str, Any]) -> None:
     LATEST_RESULT_FILE.parent.mkdir(parents=True, exist_ok=True)
     LATEST_RESULT_FILE.write_text(json.dumps(payload, ensure_ascii=True), encoding="utf-8")
+
+
+def _send_file_response(handler: SimpleHTTPRequestHandler, file_path: Path, content_type: str) -> None:
+    raw = file_path.read_bytes()
+    handler.send_response(HTTPStatus.OK)
+    handler.send_header("Content-Type", content_type)
+    handler.send_header("Content-Length", str(len(raw)))
+    handler.end_headers()
+    handler.wfile.write(raw)
 
 
 def _build_cli_scan_args(
@@ -193,6 +202,36 @@ class AnalyzerHandler(SimpleHTTPRequestHandler):
                 _json_response(self, HTTPStatus.NOT_FOUND, {"error": "No scan results yet"})
             else:
                 _json_response(self, HTTPStatus.OK, latest)
+            return
+        if parsed.path == "/api/report-file":
+            latest = _load_latest_result()
+            if latest is None:
+                _json_response(self, HTTPStatus.NOT_FOUND, {"error": "No scan results yet"})
+                return
+
+            files_written = latest.get("files_written", {})
+            query = parse_qs(parsed.query)
+            report_format = str((query.get("format") or [""])[0]).strip().lower()
+            if report_format not in {"json", "sarif", "html"}:
+                _json_response(self, HTTPStatus.BAD_REQUEST, {"error": "format must be one of: json, sarif, html"})
+                return
+
+            file_name = files_written.get(report_format)
+            if not file_name:
+                _json_response(self, HTTPStatus.NOT_FOUND, {"error": f"No {report_format} report in latest scan"})
+                return
+
+            file_path = Path(file_name)
+            if not file_path.exists() or not file_path.is_file():
+                _json_response(self, HTTPStatus.NOT_FOUND, {"error": f"Report file not found: {file_name}"})
+                return
+
+            content_types = {
+                "json": "application/json; charset=utf-8",
+                "sarif": "application/json; charset=utf-8",
+                "html": "text/html; charset=utf-8",
+            }
+            _send_file_response(self, file_path, content_types[report_format])
             return
 
         super().do_GET()
