@@ -24,6 +24,27 @@ Open the HTML report:
 
 - `out/report.html`
 
+## Web UI (Vue)
+
+Run the local web interface from `./web`:
+
+```bash
+python web/server.py
+```
+
+Then open:
+
+- `http://127.0.0.1:8000`
+
+The UI calls API endpoints exposed by the same server:
+
+- `GET /api/scanners`
+- `POST /api/scan`
+
+Generated report files are written under:
+
+- `out/web/<timestamp>/`
+
 ## Outputs
 
 - Normalized JSON: `out/report.json`
