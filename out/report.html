@@ -102,10 +102,10 @@
   <header>
     <h1>Proof-Driven OWASP Analyzer Report</h1>
     <div class='sub'>project=target
-path=/home/adduser/hackmerced/examples
+path=/Users/austingrey/coding/bullshitreponame/examples
 url=-
-started=2026-03-07T05:36:19+00:00
-finished=2026-03-07T05:36:19+00:00
+started=2026-03-08T09:43:53+00:00
+finished=2026-03-08T09:43:53+00:00
 findings=16</div>
   </header>
   <main>
@@ -121,7 +121,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/vulnerable_app.py#14</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/vulnerable_app.py#14</div>
                   <div class='desc'>SQL built via string formatting/concatenation can enable SQL injection.</div>
                   <pre class='snippet'>   12:     conn = sqlite3.connect(&#x27;db.sqlite3&#x27;)
    13:     # intentionally vulnerable demo pattern
@@ -142,7 +142,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#16</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py#16</div>
                   <div class='desc'>SQL built via string formatting/concatenation can enable SQL injection.</div>
                   <pre class='snippet'>   14:     con = sqlite3.connect(&quot;:memory:&quot;)
    15:     cur = con.cursor()
@@ -163,7 +163,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#8</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py#8</div>
                   <div class='desc'>Dynamic code execution can lead to injection and remote code execution.</div>
                   <pre class='snippet'>    6: def handle(user_input: str) -&gt; None:
     7:     # Injection: eval
@@ -184,7 +184,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/vulnerable_app.py#26</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/vulnerable_app.py#26</div>
                   <div class='desc'>shell=True increases command injection risk when inputs are constructed dynamically.</div>
                   <pre class='snippet'>   24: def cmd():
    25:     cmd = request.args.get(&#x27;cmd&#x27;)
@@ -205,7 +205,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#10</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py#10</div>
                   <div class='desc'>shell=True increases command injection risk when inputs are constructed dynamically.</div>
                   <pre class='snippet'>    8:     eval(user_input)
     9: 
@@ -226,7 +226,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#11</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py#11</div>
                   <div class='desc'>shell=True increases command injection risk when inputs are constructed dynamically.</div>
                   <pre class='snippet'>    9: 
    10:     # Injection: shell=True
@@ -247,7 +247,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_js/app.js#2</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_js/app.js#2</div>
                   <div class='desc'>Writing to innerHTML with untrusted data can enable DOM XSS.</div>
                   <pre class='snippet'>    1: function render(userHtml) {
 &gt;   2:   document.getElementById(&#x27;out&#x27;).innerHTML = userHtml;
@@ -267,7 +267,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_js/app.js#3</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_js/app.js#3</div>
                   <div class='desc'>Dynamic evaluation in JavaScript can lead to injection.</div>
                   <pre class='snippet'>    1: function render(userHtml) {
     2:   document.getElementById(&#x27;out&#x27;).innerHTML = userHtml;
@@ -290,7 +290,7 @@ findings=16</div>
                       <span class='pill scan'>config_files</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_config/nginx.conf#1</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_config/nginx.conf#1</div>
                   <div class='desc'>HSTS helps enforce HTTPS and reduce SSL stripping risk.</div>
                   <pre class='snippet'></pre>
                   <div class='fix'><b>Fix:</b> If serving HTTPS, add Strict-Transport-Security with an appropriate max-age and includeSubDomains. Disable debug, set secure headers, harden configs, least privilege, and keep safe defaults across environments.</div>
@@ -307,7 +307,7 @@ findings=16</div>
                       <span class='pill scan'>config_files</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_config/Dockerfile#1</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_config/Dockerfile#1</div>
                   <div class='desc'>Without an explicit USER, images often run as root by default.</div>
                   <pre class='snippet'></pre>
                   <div class='fix'><b>Fix:</b> Add a non-root USER to the image and drop capabilities where possible. Disable debug, set secure headers, harden configs, least privilege, and keep safe defaults across environments.</div>
@@ -324,7 +324,7 @@ findings=16</div>
                       <span class='pill scan'>config_files</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_config/.env.example#1</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_config/.env.example#1</div>
                   <div class='desc'>Debug flags in environment configuration can accidentally be enabled in production.</div>
                   <pre class='snippet'>&gt;   1: DEBUG=true
     2: SECRET_KEY=&quot;demo-only-not-for-prod&quot;</pre>
@@ -345,7 +345,7 @@ findings=16</div>
                       <span class='pill scan'>dependencies</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/requirements.txt#1</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_python/requirements.txt#1</div>
                   <div class='desc'>Unpinned dependencies can pull unexpected versions with breaking changes or vulnerabilities.</div>
                   <pre class='snippet'>&gt;   1: flask
     2: requests&gt;=2.0
@@ -367,7 +367,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#24</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py#24</div>
                   <div class='desc'>Hardcoded secrets can lead to account takeover and compromised environments.</div>
                   <pre class='snippet'>   22: if __name__ == &quot;__main__&quot;:
    23:     DEBUG = True
@@ -387,7 +387,7 @@ findings=16</div>
                       <span class='pill scan'>config_files</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_config/.env.example#2</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_config/.env.example#2</div>
                   <div class='desc'>Secrets stored in plaintext files are at risk of being committed or leaked.</div>
                   <pre class='snippet'>    1: DEBUG=true
 &gt;   2: SECRET_KEY=&quot;demo-only-not-for-prod&quot;</pre>
@@ -408,7 +408,7 @@ findings=16</div>
                       <span class='pill scan'>static_code</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/app.py#19</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py#19</div>
                   <div class='desc'>Untrusted pickle data can execute arbitrary code during deserialization.</div>
                   <pre class='snippet'>   17: 
    18:     # Integrity failure: unsafe deserialization
@@ -429,7 +429,7 @@ findings=16</div>
                       <span class='pill scan'>dependencies</span>
                     </div>
                   </div>
-                  <div class='loc'>/home/adduser/hackmerced/examples/insecure_python/requirements.txt#3</div>
+                  <div class='loc'>/Users/austingrey/coding/bullshitreponame/examples/insecure_python/requirements.txt#3</div>
                   <div class='desc'>Dependencies sourced from VCS/URLs/paths can bypass normal integrity and provenance controls.</div>
                   <pre class='snippet'>    1: flask
     2: requests&gt;=2.0

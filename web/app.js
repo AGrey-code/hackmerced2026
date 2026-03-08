@@ -8,11 +8,14 @@ createApp({
     const error = ref("");
     const uploadedFiles = ref([]);
     const selectedFolderName = ref("");
+    const showReportFiles = ref(false);
 
     const form = ref({
       target_url: "",
       allow_network: false,
       allow_external_url: false,
+      out_dir: "",
+      extra_cli_args: "",
       formats: {
         json: true,
         sarif: false,
@@ -109,7 +112,9 @@ createApp({
           target_url: form.value.target_url,
           allow_network: form.value.allow_network,
           allow_external_url: form.value.allow_external_url,
-          enable_scanners: form.value.enabled,
+          out_dir: form.value.out_dir,
+          scanner_ids: form.value.enabled,
+          extra_cli_args: form.value.extra_cli_args,
           formats: selectedFormats(),
           uploaded_files: uploadedFiles.value,
           config: {
@@ -154,9 +159,12 @@ createApp({
       findingCount,
       error,
       selectedFolderName,
+      showReportFiles,
       runScan,
       onFolderSelected,
       toggleScanner,
+      allowExternalUrlHelp:
+        "Allow fetching non-local URLs (by default only localhost/loopback is allowed)",
     };
   },
   template: `
@@ -175,11 +183,18 @@ createApp({
             <label>Target URL (optional)</label>
             <input type="text" v-model="form.target_url" placeholder="https://localhost:8443" />
           </div>
+          <div>
+            <label>Output Directory (optional)</label>
+            <input type="text" v-model="form.out_dir" placeholder="/Users/you/project/out/web/custom" />
+          </div>
         </div>
 
         <div class="row">
           <label class="pill"><input type="checkbox" v-model="form.allow_network" /> Allow network fetch</label>
-          <label class="pill"><input type="checkbox" v-model="form.allow_external_url" /> Allow external URL</label>
+          <label class="pill">
+            <input type="checkbox" v-model="form.allow_external_url" /> Allow external URL
+            <span class="info-icon" :title="allowExternalUrlHelp">i</span>
+          </label>
         </div>
 
         <div class="row">
@@ -197,7 +212,12 @@ createApp({
               @change="toggleScanner(scanner.scanner_id)"
             />
             {{ scanner.scanner_id }}
+            <span class="info-icon" :title="scanner.description">i</span>
           </label>
+        </div>
+        <div>
+          <label>Extra CLI Args (optional)</label>
+          <input type="text" v-model="form.extra_cli_args" placeholder="--formats json html --disable-scanners web_passive" />
         </div>
 
         <h3>Config</h3>
@@ -238,7 +258,13 @@ createApp({
         <h2>Results</h2>
         <p class="small">Findings: {{ findingCount }}</p>
         <p class="small" v-if="scanResult.report?.meta">Scanners: {{ scanResult.report.meta.enabled_scanners.join(', ') }}</p>
-        <p class="small" v-if="Object.keys(scanResult.files_written || {}).length">Reports: {{ Object.values(scanResult.files_written).join(' | ') }}</p>
+        <p class="small" v-if="scanResult.cli_args_used?.length">CLI args: {{ scanResult.cli_args_used.join(' ') }}</p>
+        <div v-if="Object.keys(scanResult.files_written || {}).length">
+          <button type="button" @click="showReportFiles = !showReportFiles">
+            {{ showReportFiles ? 'Hide Report File Paths' : 'Show Report File Paths' }}
+          </button>
+          <p class="small" v-if="showReportFiles">Reports: {{ Object.values(scanResult.files_written).join(' | ') }}</p>
+        </div>
 
         <div class="findings">
           <article class="finding" v-for="finding in scanResult.report.findings" :key="finding.finding_id">

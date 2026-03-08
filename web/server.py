@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import json
+import shlex
 import sys
 import tempfile
 import traceback
@@ -18,7 +19,8 @@ REPO_ROOT = WEB_DIR.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from owasp_analyzer.config import AnalyzerConfig, WebConfig
+from owasp_analyzer.config import AnalyzerConfig, WebConfig, load_config
+from owasp_analyzer.cli import _parse_args
 from owasp_analyzer.core.registry import default_registry
 from owasp_analyzer.core.runner import run_scan
 from owasp_analyzer.reporters.html_report import write_html
@@ -86,6 +88,90 @@ def _store_latest_result(payload: dict[str, Any]) -> None:
     LATEST_RESULT_FILE.write_text(json.dumps(payload, ensure_ascii=True), encoding="utf-8")
 
 
+def _build_cli_scan_args(
+    payload: dict[str, Any],
+    target_path: str,
+    config_path: str | None,
+) -> list[str]:
+    cli_args: list[str] = ["scan", "--path", target_path]
+
+    target_url = str(payload.get("target_url", "")).strip()
+    if target_url:
+        cli_args.extend(["--url", target_url])
+
+    if bool(payload.get("allow_network", False)):
+        cli_args.append("--allow-network")
+    if bool(payload.get("allow_external_url", False)):
+        cli_args.append("--allow-external-url")
+
+    out_dir = str(payload.get("out_dir", "")).strip()
+    if out_dir:
+        cli_args.extend(["--out-dir", out_dir])
+
+    formats = payload.get("formats", ["all"])
+    if isinstance(formats, list) and formats:
+        cli_args.extend(["--formats", *[str(fmt) for fmt in formats]])
+
+    scanner_ids = payload.get("scanner_ids") or payload.get("enable_scanners") or []
+    if scanner_ids:
+        cli_args.extend(["--enable-scanners", *[str(s) for s in scanner_ids]])
+
+    if config_path:
+        cli_args.extend(["--config", config_path])
+
+    extra_cli_args = str(payload.get("extra_cli_args", "")).strip()
+    if extra_cli_args:
+        extra = shlex.split(extra_cli_args)
+        cli_args.extend(extra)
+
+    return cli_args
+
+
+def _run_cli_scan_args(cli_args: list[str]) -> tuple[dict[str, Any], dict[str, str]]:
+    try:
+        args = _parse_args(cli_args)
+    except SystemExit as exc:
+        raise ValueError(f"Invalid CLI args: {' '.join(cli_args)}") from exc
+
+    if args.cmd != "scan":
+        raise ValueError("Only 'scan' command is supported by /api/scan")
+
+    cfg = load_config(args.config)
+    reg = default_registry()
+    report = run_scan(
+        registry=reg,
+        config=cfg,
+        target_path=args.path,
+        target_url=args.url,
+        enable_scanners=args.enable_scanners,
+        disable_scanners=args.disable_scanners,
+        allow_network=bool(args.allow_network),
+        allow_external_url=bool(args.allow_external_url),
+    )
+
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    formats = set(args.formats)
+    if "all" in formats:
+        formats = {"json", "sarif", "html"}
+
+    files_written: dict[str, str] = {}
+    if "json" in formats:
+        p = out_dir / "report.json"
+        write_json(report, p)
+        files_written["json"] = str(p.resolve())
+    if "sarif" in formats:
+        p = out_dir / "report.sarif.json"
+        write_sarif(report, p)
+        files_written["sarif"] = str(p.resolve())
+    if "html" in formats:
+        p = out_dir / "report.html"
+        write_html(report, p)
+        files_written["html"] = str(p.resolve())
+
+    return report.to_dict(), files_written
+
+
 class AnalyzerHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(WEB_DIR), **kwargs)
@@ -124,57 +210,46 @@ class AnalyzerHandler(SimpleHTTPRequestHandler):
 
             uploaded_files = payload.get("uploaded_files") or []
             target_path = str(payload.get("target_path", ".")).strip() or "."
-            target_url = str(payload.get("target_url", "")).strip() or None
-            allow_network = bool(payload.get("allow_network", False))
-            allow_external_url = bool(payload.get("allow_external_url", False))
-            enable_scanners = payload.get("enable_scanners")
-            disable_scanners = payload.get("disable_scanners")
-            formats = payload.get("formats", ["json"])
-
             config_payload = payload.get("config", {})
-            config = _build_config(config_payload if isinstance(config_payload, dict) else {})
+            out_dir = str(payload.get("out_dir", "")).strip()
+            if not out_dir:
+                stamp = datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+                out_dir = str((REPO_ROOT / "out" / "web" / stamp).resolve())
 
-            reg = default_registry()
             with tempfile.TemporaryDirectory(prefix="owasp_web_upload_") as tmpdir:
                 if uploaded_files:
                     _write_uploaded_files(uploaded_files, Path(tmpdir))
                     target_path = tmpdir
 
-                report = run_scan(
-                    registry=reg,
-                    config=config,
-                    target_path=target_path,
-                    target_url=target_url,
-                    enable_scanners=enable_scanners,
-                    disable_scanners=disable_scanners,
-                    allow_network=allow_network,
-                    allow_external_url=allow_external_url,
-                )
+                config_path: str | None = None
+                if isinstance(config_payload, dict) and config_payload:
+                    cfg = _build_config(config_payload)
+                    config_path_obj = Path(tmpdir) / "web_config.json"
+                    config_path_obj.write_text(
+                        json.dumps(
+                            {
+                                "project_name": cfg.project_name,
+                                "max_files": cfg.max_files,
+                                "max_file_bytes": cfg.max_file_bytes,
+                                "exclude_dir_names": cfg.exclude_dir_names,
+                                "exclude_file_globs": cfg.exclude_file_globs,
+                                "web": {
+                                    "timeout_seconds": cfg.web.timeout_seconds,
+                                    "max_bytes": cfg.web.max_bytes,
+                                },
+                            },
+                            ensure_ascii=True,
+                        ),
+                        encoding="utf-8",
+                    )
+                    config_path = str(config_path_obj)
 
-            normalized_formats = set(str(item).lower() for item in formats)
-            if "all" in normalized_formats:
-                normalized_formats = {"json", "sarif", "html"}
+                cli_payload = dict(payload)
+                cli_payload["out_dir"] = out_dir
+                cli_args = _build_cli_scan_args(cli_payload, target_path=target_path, config_path=config_path)
+                report_dict, files_written = _run_cli_scan_args(cli_args)
 
-            files_written: dict[str, str] = {}
-            if normalized_formats:
-                stamp = datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
-                out_dir = REPO_ROOT / "out" / "web" / stamp
-                out_dir.mkdir(parents=True, exist_ok=True)
-
-                if "json" in normalized_formats:
-                    p = out_dir / "report.json"
-                    write_json(report, p)
-                    files_written["json"] = str(p)
-                if "sarif" in normalized_formats:
-                    p = out_dir / "report.sarif.json"
-                    write_sarif(report, p)
-                    files_written["sarif"] = str(p)
-                if "html" in normalized_formats:
-                    p = out_dir / "report.html"
-                    write_html(report, p)
-                    files_written["html"] = str(p)
-
-            response_payload = {"report": report.to_dict(), "files_written": files_written}
+            response_payload = {"report": report_dict, "files_written": files_written, "cli_args_used": cli_args}
             _store_latest_result(response_payload)
             _json_response(self, HTTPStatus.OK, response_payload)
         except Exception as exc:  # noqa: BLE001

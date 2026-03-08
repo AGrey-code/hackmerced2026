@@ -8,11 +8,11 @@
         "message": "No USER directive found",
         "snippet": null
       },
-      "finding_id": "config_files-f57514576ea9",
+      "finding_id": "config_files-515f40ec8ad1",
       "location": {
         "column": 1,
         "line": 1,
-        "path": "/home/adduser/hackmerced/examples/insecure_config/Dockerfile",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_config/Dockerfile",
         "url": null
       },
       "owasp_id": "A05",
@@ -37,11 +37,11 @@
         "message": "No Strict-Transport-Security header found in this config",
         "snippet": null
       },
-      "finding_id": "config_files-efa54262cb71",
+      "finding_id": "config_files-328624236b37",
       "location": {
         "column": 1,
         "line": 1,
-        "path": "/home/adduser/hackmerced/examples/insecure_config/nginx.conf",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_config/nginx.conf",
         "url": null
       },
       "owasp_id": "A05",
@@ -66,11 +66,11 @@
         "message": "DEBUG-like flag set to true",
         "snippet": ">   1: DEBUG=true\n    2: SECRET_KEY=\"demo-only-not-for-prod\""
       },
-      "finding_id": "config_files-5c03a2d9ab9e",
+      "finding_id": "config_files-67656d3ac48c",
       "location": {
         "column": 1,
         "line": 1,
-        "path": "/home/adduser/hackmerced/examples/insecure_config/.env.example",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_config/.env.example",
         "url": null
       },
       "owasp_id": "A05",
@@ -97,11 +97,11 @@
         "message": "Secret-like key present",
         "snippet": "    1: DEBUG=true\n>   2: SECRET_KEY=\"demo-only-not-for-prod\""
       },
-      "finding_id": "config_files-ef70f14120af",
+      "finding_id": "config_files-c56af639d018",
       "location": {
         "column": 1,
         "line": 2,
-        "path": "/home/adduser/hackmerced/examples/insecure_config/.env.example",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_config/.env.example",
         "url": null
       },
       "owasp_id": "A07",
@@ -126,11 +126,11 @@
         "message": "Requirement appears unpinned",
         "snippet": ">   1: flask\n    2: requests>=2.0\n    3: git+https://example.com/some/repo.git"
       },
-      "finding_id": "dependencies-2453633758a0",
+      "finding_id": "dependencies-8e4fbd8c6551",
       "location": {
         "column": 1,
         "line": 1,
-        "path": "/home/adduser/hackmerced/examples/insecure_python/requirements.txt",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/requirements.txt",
         "url": null
       },
       "owasp_id": "A06",
@@ -155,11 +155,11 @@
         "message": "Requirement uses VCS/URL/path source",
         "snippet": "    1: flask\n    2: requests>=2.0\n>   3: git+https://example.com/some/repo.git"
       },
-      "finding_id": "dependencies-7162078f1543",
+      "finding_id": "dependencies-469f764ef022",
       "location": {
         "column": 1,
         "line": 3,
-        "path": "/home/adduser/hackmerced/examples/insecure_python/requirements.txt",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/requirements.txt",
         "url": null
       },
       "owasp_id": "A08",
@@ -186,11 +186,11 @@
         "message": "Matched rule py_sql_concat on line 14",
         "snippet": "   12:     conn = sqlite3.connect('db.sqlite3')\n   13:     # intentionally vulnerable demo pattern\n>  14:     return conn.execute(f\"SELECT * FROM orders WHERE id = {request.args.get('id')}\").fetchall()\n   15: \n   16: "
       },
-      "finding_id": "static_code-5b8e61a56094",
+      "finding_id": "static_code-611aec4d7683",
       "location": {
         "column": 1,
         "line": 14,
-        "path": "/home/adduser/hackmerced/examples/vulnerable_app.py",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/vulnerable_app.py",
         "url": null
       },
       "owasp_id": "A03",
@@ -217,11 +217,11 @@
         "message": "Matched rule py_shell_true on line 26",
         "snippet": "   24: def cmd():\n   25:     cmd = request.args.get('cmd')\n>  26:     return subprocess.run(f\"echo {cmd}\", shell=True, capture_output=True, text=True).stdout\n   27: \n   28: "
       },
-      "finding_id": "static_code-0a55100ed059",
+      "finding_id": "static_code-ed1468cd66de",
       "location": {
         "column": 1,
         "line": 26,
-        "path": "/home/adduser/hackmerced/examples/vulnerable_app.py",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/vulnerable_app.py",
         "url": null
       },
       "owasp_id": "A03",
@@ -240,68 +240,6 @@
     },
     {
       "confidence": "medium",
-      "description": "Writing to innerHTML with untrusted data can enable DOM XSS.",
-      "evidence": {
-        "extra": {
-          "rule": "js_innerhtml"
-        },
-        "message": "Matched rule js_innerhtml on line 2",
-        "snippet": "    1: function render(userHtml) {\n>   2:   document.getElementById('out').innerHTML = userHtml;\n    3:   eval(userHtml);\n    4: }"
-      },
-      "finding_id": "static_code-d96fc2e5e7cb",
-      "location": {
-        "column": 1,
-        "line": 2,
-        "path": "/home/adduser/hackmerced/examples/insecure_js/app.js",
-        "url": null
-      },
-      "owasp_id": "A03",
-      "owasp_name": "Injection",
-      "references": [
-        "https://owasp.org/Top10/"
-      ],
-      "remediation": "Prefer textContent or safe templating; sanitize untrusted HTML. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.",
-      "scanner_id": "static_code",
-      "severity": "medium",
-      "tags": [
-        "heuristic",
-        "js_innerhtml"
-      ],
-      "title": "Assignment to innerHTML"
-    },
-    {
-      "confidence": "medium",
-      "description": "Dynamic evaluation in JavaScript can lead to injection.",
-      "evidence": {
-        "extra": {
-          "rule": "js_eval"
-        },
-        "message": "Matched rule js_eval on line 3",
-        "snippet": "    1: function render(userHtml) {\n    2:   document.getElementById('out').innerHTML = userHtml;\n>   3:   eval(userHtml);\n    4: }"
-      },
-      "finding_id": "static_code-3f564058a62f",
-      "location": {
-        "column": 1,
-        "line": 3,
-        "path": "/home/adduser/hackmerced/examples/insecure_js/app.js",
-        "url": null
-      },
-      "owasp_id": "A03",
-      "owasp_name": "Injection",
-      "references": [
-        "https://owasp.org/Top10/"
-      ],
-      "remediation": "Avoid eval; use safe parsers and structured data. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.",
-      "scanner_id": "static_code",
-      "severity": "medium",
-      "tags": [
-        "heuristic",
-        "js_eval"
-      ],
-      "title": "Use of eval()"
-    },
-    {
-      "confidence": "medium",
       "description": "Dynamic code execution can lead to injection and remote code execution.",
       "evidence": {
         "extra": {
@@ -310,11 +248,11 @@
         "message": "Matched rule py_eval_exec on line 8",
         "snippet": "    6: def handle(user_input: str) -> None:\n    7:     # Injection: eval\n>   8:     eval(user_input)\n    9: \n   10:     # Injection: shell=True"
       },
-      "finding_id": "static_code-ac5269f82d0e",
+      "finding_id": "static_code-45da0dba5035",
       "location": {
         "column": 1,
         "line": 8,
-        "path": "/home/adduser/hackmerced/examples/insecure_python/app.py",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py",
         "url": null
       },
       "owasp_id": "A03",
@@ -341,11 +279,11 @@
         "message": "Matched rule py_shell_true on line 10",
         "snippet": "    8:     eval(user_input)\n    9: \n>  10:     # Injection: shell=True\n   11:     subprocess.run(\"echo \" + user_input, shell=True)\n   12: "
       },
-      "finding_id": "static_code-00a4ee4c0d55",
+      "finding_id": "static_code-5eb7749672eb",
       "location": {
         "column": 1,
         "line": 10,
-        "path": "/home/adduser/hackmerced/examples/insecure_python/app.py",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py",
         "url": null
       },
       "owasp_id": "A03",
@@ -372,11 +310,11 @@
         "message": "Matched rule py_shell_true on line 11",
         "snippet": "    9: \n   10:     # Injection: shell=True\n>  11:     subprocess.run(\"echo \" + user_input, shell=True)\n   12: \n   13:     # Injection: SQL built as string"
       },
-      "finding_id": "static_code-c81422914901",
+      "finding_id": "static_code-e3b161c8c834",
       "location": {
         "column": 1,
         "line": 11,
-        "path": "/home/adduser/hackmerced/examples/insecure_python/app.py",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py",
         "url": null
       },
       "owasp_id": "A03",
@@ -403,11 +341,11 @@
         "message": "Matched rule py_sql_concat on line 16",
         "snippet": "   14:     con = sqlite3.connect(\":memory:\")\n   15:     cur = con.cursor()\n>  16:     cur.execute(f\"SELECT * FROM users WHERE name = '{user_input}'\")\n   17: \n   18:     # Integrity failure: unsafe deserialization"
       },
-      "finding_id": "static_code-62cbe891228c",
+      "finding_id": "static_code-da51230774b0",
       "location": {
         "column": 1,
         "line": 16,
-        "path": "/home/adduser/hackmerced/examples/insecure_python/app.py",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py",
         "url": null
       },
       "owasp_id": "A03",
@@ -434,11 +372,11 @@
         "message": "Matched rule py_pickle_loads on line 19",
         "snippet": "   17: \n   18:     # Integrity failure: unsafe deserialization\n>  19:     pickle.loads(user_input.encode(\"utf-8\"))\n   20: \n   21: "
       },
-      "finding_id": "static_code-8b850943bd96",
+      "finding_id": "static_code-eaf847256bed",
       "location": {
         "column": 1,
         "line": 19,
-        "path": "/home/adduser/hackmerced/examples/insecure_python/app.py",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py",
         "url": null
       },
       "owasp_id": "A08",
@@ -465,11 +403,11 @@
         "message": "Potential hardcoded secret-like assignment",
         "snippet": "   22: if __name__ == \"__main__\":\n   23:     DEBUG = True\n>  24:     API_KEY = \"super-secret-demo-key-123456\"\n   25:     handle(\"2+2\")"
       },
-      "finding_id": "static_code-75fec7ce2b0b",
+      "finding_id": "static_code-0017eabc73a2",
       "location": {
         "column": 1,
         "line": 24,
-        "path": "/home/adduser/hackmerced/examples/insecure_python/app.py",
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py",
         "url": null
       },
       "owasp_id": "A07",
@@ -485,6 +423,68 @@
         "heuristic"
       ],
       "title": "Potential hardcoded secret"
+    },
+    {
+      "confidence": "medium",
+      "description": "Writing to innerHTML with untrusted data can enable DOM XSS.",
+      "evidence": {
+        "extra": {
+          "rule": "js_innerhtml"
+        },
+        "message": "Matched rule js_innerhtml on line 2",
+        "snippet": "    1: function render(userHtml) {\n>   2:   document.getElementById('out').innerHTML = userHtml;\n    3:   eval(userHtml);\n    4: }"
+      },
+      "finding_id": "static_code-6647b964118e",
+      "location": {
+        "column": 1,
+        "line": 2,
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_js/app.js",
+        "url": null
+      },
+      "owasp_id": "A03",
+      "owasp_name": "Injection",
+      "references": [
+        "https://owasp.org/Top10/"
+      ],
+      "remediation": "Prefer textContent or safe templating; sanitize untrusted HTML. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.",
+      "scanner_id": "static_code",
+      "severity": "medium",
+      "tags": [
+        "heuristic",
+        "js_innerhtml"
+      ],
+      "title": "Assignment to innerHTML"
+    },
+    {
+      "confidence": "medium",
+      "description": "Dynamic evaluation in JavaScript can lead to injection.",
+      "evidence": {
+        "extra": {
+          "rule": "js_eval"
+        },
+        "message": "Matched rule js_eval on line 3",
+        "snippet": "    1: function render(userHtml) {\n    2:   document.getElementById('out').innerHTML = userHtml;\n>   3:   eval(userHtml);\n    4: }"
+      },
+      "finding_id": "static_code-7f607e4a56d5",
+      "location": {
+        "column": 1,
+        "line": 3,
+        "path": "/Users/austingrey/coding/bullshitreponame/examples/insecure_js/app.js",
+        "url": null
+      },
+      "owasp_id": "A03",
+      "owasp_name": "Injection",
+      "references": [
+        "https://owasp.org/Top10/"
+      ],
+      "remediation": "Avoid eval; use safe parsers and structured data. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands.",
+      "scanner_id": "static_code",
+      "severity": "medium",
+      "tags": [
+        "heuristic",
+        "js_eval"
+      ],
+      "title": "Use of eval()"
     }
   ],
   "meta": {
@@ -494,10 +494,10 @@
       "static_code",
       "web_passive"
     ],
-    "finished_at": "2026-03-07T05:36:19+00:00",
+    "finished_at": "2026-03-08T09:43:53+00:00",
     "project_name": "target",
-    "started_at": "2026-03-07T05:36:19+00:00",
-    "target_path": "/home/adduser/hackmerced/examples",
+    "started_at": "2026-03-08T09:43:53+00:00",
+    "target_path": "/Users/austingrey/coding/bullshitreponame/examples",
     "target_url": null,
     "tool_name": "owasp_analyzer",
     "tool_version": "0.1.0"

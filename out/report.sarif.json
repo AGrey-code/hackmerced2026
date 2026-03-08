@@ -9,7 +9,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_config/Dockerfile"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_config/Dockerfile"
                 },
                 "region": {
                   "startLine": 1
@@ -22,7 +22,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "config_files-f57514576ea9",
+            "finding_id": "config_files-515f40ec8ad1",
             "owasp_id": "A05",
             "owasp_name": "Security Misconfiguration",
             "scanner_id": "config_files",
@@ -36,7 +36,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_config/nginx.conf"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_config/nginx.conf"
                 },
                 "region": {
                   "startLine": 1
@@ -49,7 +49,7 @@
           },
           "properties": {
             "confidence": "low",
-            "finding_id": "config_files-efa54262cb71",
+            "finding_id": "config_files-328624236b37",
             "owasp_id": "A05",
             "owasp_name": "Security Misconfiguration",
             "scanner_id": "config_files",
@@ -63,7 +63,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_config/.env.example"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_config/.env.example"
                 },
                 "region": {
                   "startLine": 1
@@ -76,7 +76,7 @@
           },
           "properties": {
             "confidence": "high",
-            "finding_id": "config_files-5c03a2d9ab9e",
+            "finding_id": "config_files-67656d3ac48c",
             "owasp_id": "A05",
             "owasp_name": "Security Misconfiguration",
             "scanner_id": "config_files",
@@ -90,7 +90,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_config/.env.example"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_config/.env.example"
                 },
                 "region": {
                   "startLine": 2
@@ -103,7 +103,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "config_files-ef70f14120af",
+            "finding_id": "config_files-c56af639d018",
             "owasp_id": "A07",
             "owasp_name": "Identification and Authentication Failures",
             "scanner_id": "config_files",
@@ -117,7 +117,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_python/requirements.txt"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/requirements.txt"
                 },
                 "region": {
                   "startLine": 1
@@ -130,7 +130,7 @@
           },
           "properties": {
             "confidence": "high",
-            "finding_id": "dependencies-2453633758a0",
+            "finding_id": "dependencies-8e4fbd8c6551",
             "owasp_id": "A06",
             "owasp_name": "Vulnerable and Outdated Components",
             "scanner_id": "dependencies",
@@ -144,7 +144,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_python/requirements.txt"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/requirements.txt"
                 },
                 "region": {
                   "startLine": 3
@@ -157,7 +157,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "dependencies-7162078f1543",
+            "finding_id": "dependencies-469f764ef022",
             "owasp_id": "A08",
             "owasp_name": "Software and Data Integrity Failures",
             "scanner_id": "dependencies",
@@ -171,7 +171,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/vulnerable_app.py"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/vulnerable_app.py"
                 },
                 "region": {
                   "startLine": 14
@@ -184,7 +184,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "static_code-5b8e61a56094",
+            "finding_id": "static_code-611aec4d7683",
             "owasp_id": "A03",
             "owasp_name": "Injection",
             "scanner_id": "static_code",
@@ -198,7 +198,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/vulnerable_app.py"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/vulnerable_app.py"
                 },
                 "region": {
                   "startLine": 26
@@ -211,7 +211,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "static_code-0a55100ed059",
+            "finding_id": "static_code-ed1468cd66de",
             "owasp_id": "A03",
             "owasp_name": "Injection",
             "scanner_id": "static_code",
@@ -220,66 +220,12 @@
           "ruleId": "static_code:subprocess with shell=True"
         },
         {
-          "level": "warning",
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_js/app.js"
-                },
-                "region": {
-                  "startLine": 2
-                }
-              }
-            }
-          ],
-          "message": {
-            "text": "A03 Assignment to innerHTML: Matched rule js_innerhtml on line 2"
-          },
-          "properties": {
-            "confidence": "medium",
-            "finding_id": "static_code-d96fc2e5e7cb",
-            "owasp_id": "A03",
-            "owasp_name": "Injection",
-            "scanner_id": "static_code",
-            "severity": "medium"
-          },
-          "ruleId": "static_code:Assignment to innerHTML"
-        },
-        {
-          "level": "warning",
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_js/app.js"
-                },
-                "region": {
-                  "startLine": 3
-                }
-              }
-            }
-          ],
-          "message": {
-            "text": "A03 Use of eval(): Matched rule js_eval on line 3"
-          },
-          "properties": {
-            "confidence": "medium",
-            "finding_id": "static_code-3f564058a62f",
-            "owasp_id": "A03",
-            "owasp_name": "Injection",
-            "scanner_id": "static_code",
-            "severity": "medium"
-          },
-          "ruleId": "static_code:Use of eval()"
-        },
-        {
           "level": "error",
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py"
                 },
                 "region": {
                   "startLine": 8
@@ -292,7 +238,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "static_code-ac5269f82d0e",
+            "finding_id": "static_code-45da0dba5035",
             "owasp_id": "A03",
             "owasp_name": "Injection",
             "scanner_id": "static_code",
@@ -306,7 +252,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py"
                 },
                 "region": {
                   "startLine": 10
@@ -319,7 +265,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "static_code-00a4ee4c0d55",
+            "finding_id": "static_code-5eb7749672eb",
             "owasp_id": "A03",
             "owasp_name": "Injection",
             "scanner_id": "static_code",
@@ -333,7 +279,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py"
                 },
                 "region": {
                   "startLine": 11
@@ -346,7 +292,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "static_code-c81422914901",
+            "finding_id": "static_code-e3b161c8c834",
             "owasp_id": "A03",
             "owasp_name": "Injection",
             "scanner_id": "static_code",
@@ -360,7 +306,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py"
                 },
                 "region": {
                   "startLine": 16
@@ -373,7 +319,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "static_code-62cbe891228c",
+            "finding_id": "static_code-da51230774b0",
             "owasp_id": "A03",
             "owasp_name": "Injection",
             "scanner_id": "static_code",
@@ -387,7 +333,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py"
                 },
                 "region": {
                   "startLine": 19
@@ -400,7 +346,7 @@
           },
           "properties": {
             "confidence": "medium",
-            "finding_id": "static_code-8b850943bd96",
+            "finding_id": "static_code-eaf847256bed",
             "owasp_id": "A08",
             "owasp_name": "Software and Data Integrity Failures",
             "scanner_id": "static_code",
@@ -414,7 +360,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "/home/adduser/hackmerced/examples/insecure_python/app.py"
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_python/app.py"
                 },
                 "region": {
                   "startLine": 24
@@ -427,13 +373,67 @@
           },
           "properties": {
             "confidence": "low",
-            "finding_id": "static_code-75fec7ce2b0b",
+            "finding_id": "static_code-0017eabc73a2",
             "owasp_id": "A07",
             "owasp_name": "Identification and Authentication Failures",
             "scanner_id": "static_code",
             "severity": "high"
           },
           "ruleId": "static_code:Potential hardcoded secret"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_js/app.js"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 Assignment to innerHTML: Matched rule js_innerhtml on line 2"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-6647b964118e",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "medium"
+          },
+          "ruleId": "static_code:Assignment to innerHTML"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/Users/austingrey/coding/bullshitreponame/examples/insecure_js/app.js"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A03 Use of eval(): Matched rule js_eval on line 3"
+          },
+          "properties": {
+            "confidence": "medium",
+            "finding_id": "static_code-7f607e4a56d5",
+            "owasp_id": "A03",
+            "owasp_name": "Injection",
+            "scanner_id": "static_code",
+            "severity": "medium"
+          },
+          "ruleId": "static_code:Use of eval()"
         }
       ],
       "tool": {
@@ -634,54 +634,6 @@
             },
             {
               "fullDescription": {
-                "text": "Writing to innerHTML with untrusted data can enable DOM XSS."
-              },
-              "help": {
-                "text": "Prefer textContent or safe templating; sanitize untrusted HTML. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands."
-              },
-              "id": "static_code:Assignment to innerHTML",
-              "name": "Assignment to innerHTML",
-              "properties": {
-                "confidence": "medium",
-                "owasp": "A03",
-                "severity": "medium",
-                "tags": [
-                  "A03",
-                  "Injection",
-                  "heuristic",
-                  "js_innerhtml"
-                ]
-              },
-              "shortDescription": {
-                "text": "Assignment to innerHTML"
-              }
-            },
-            {
-              "fullDescription": {
-                "text": "Dynamic evaluation in JavaScript can lead to injection."
-              },
-              "help": {
-                "text": "Avoid eval; use safe parsers and structured data. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands."
-              },
-              "id": "static_code:Use of eval()",
-              "name": "Use of eval()",
-              "properties": {
-                "confidence": "medium",
-                "owasp": "A03",
-                "severity": "medium",
-                "tags": [
-                  "A03",
-                  "Injection",
-                  "heuristic",
-                  "js_eval"
-                ]
-              },
-              "shortDescription": {
-                "text": "Use of eval()"
-              }
-            },
-            {
-              "fullDescription": {
                 "text": "Dynamic code execution can lead to injection and remote code execution."
               },
               "help": {
@@ -750,6 +702,54 @@
               },
               "shortDescription": {
                 "text": "Potential hardcoded secret"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Writing to innerHTML with untrusted data can enable DOM XSS."
+              },
+              "help": {
+                "text": "Prefer textContent or safe templating; sanitize untrusted HTML. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands."
+              },
+              "id": "static_code:Assignment to innerHTML",
+              "name": "Assignment to innerHTML",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A03",
+                "severity": "medium",
+                "tags": [
+                  "A03",
+                  "Injection",
+                  "heuristic",
+                  "js_innerhtml"
+                ]
+              },
+              "shortDescription": {
+                "text": "Assignment to innerHTML"
+              }
+            },
+            {
+              "fullDescription": {
+                "text": "Dynamic evaluation in JavaScript can lead to injection."
+              },
+              "help": {
+                "text": "Avoid eval; use safe parsers and structured data. Use parameterized queries, safe APIs, input validation, and avoid dynamic evaluation (eval/exec) or string-built commands."
+              },
+              "id": "static_code:Use of eval()",
+              "name": "Use of eval()",
+              "properties": {
+                "confidence": "medium",
+                "owasp": "A03",
+                "severity": "medium",
+                "tags": [
+                  "A03",
+                  "Injection",
+                  "heuristic",
+                  "js_eval"
+                ]
+              },
+              "shortDescription": {
+                "text": "Use of eval()"
               }
             }
           ],
